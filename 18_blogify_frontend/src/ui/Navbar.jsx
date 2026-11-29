@@ -26,6 +26,7 @@ const Navbar = () => {
       {token && (
         <>
           <Link to="/add-blog">Add Blog</Link>
+          <Link to="/profile">Profile</Link>
           <button onClick={handleLogout}>Logout</button>
         </>
       )}

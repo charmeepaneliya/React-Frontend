@@ -9,6 +9,7 @@ const Register = () => {
     phone: "",
     address: "",
     role: "",
+    profilePic: null,
   });
   const handleChange = (field, e) => {
     setUser((prev) => {
@@ -21,7 +22,6 @@ const Register = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    
 
     const formData = new FormData();
 
@@ -32,6 +32,10 @@ const Register = () => {
     formData.append("address", user.address);
     formData.append("role", user.role);
 
+    if (user.profilePic) {
+      formData.append("profilePic", user.profilePic);
+    }
+
     try {
       const res = await userAxios.post("/add", formData);
       console.log("Register response:", res.data);
@@ -41,7 +45,7 @@ const Register = () => {
       console.log("Backend response:", error.response?.data);
     }
   };
-  console.log("user",user);
+  console.log("user", user);
 
   return (
     <>
@@ -93,6 +97,18 @@ const Register = () => {
           <option value="user">User</option>
           <option value="admin">Admin</option>
         </select>
+        <br />
+        <br />
+        <input
+          type="file"
+          accept="image/*"
+          onChange={(e) =>
+            setUser((prev) => ({
+              ...prev,
+              profilePic: e.target.files[0],
+            }))
+          }
+        />
         <br />
         <br />
 

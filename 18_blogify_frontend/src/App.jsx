@@ -7,6 +7,9 @@ import Register from "./pages/Register";
 import AddBlog from "./components/AddBlog";
 import UpdateBlog from "./components/UpdateBlog";
 import User from "./components/User";
+import Dashboard from "./components/Dashboard";
+import Profile from "./pages/Profile";
+import UpdateProfile from "./pages/UpdateProfile";
 
 const router = createBrowserRouter([
   {
@@ -14,9 +17,10 @@ const router = createBrowserRouter([
     element: <MainLayout />,
     children: [
       {
-        index: true,
-        element: <Blog />,
+        index:true,
+        element:<Dashboard/>
       },
+      
       {
         path: "login",
         element: <Login />,
@@ -36,6 +40,18 @@ const router = createBrowserRouter([
       {
         path:"/users",
         element:<User/>
+      },
+      {
+        path: "blogs",
+        element: <Blog />,
+      },
+      {
+        path:"/profile",
+        element:<Profile/>
+      },
+      {
+        path:"/update-profile",
+        element:<UpdateProfile/>
       }
     ],
   },
