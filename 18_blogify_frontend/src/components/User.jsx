@@ -6,11 +6,11 @@ const User = () => {
 
   const getAllusers = async () => {
     try {
-      const res = await userAxios("/getAllUsers");
+      const res = await userAxios("/allUsers");
 
       console.log(res.data);
 
-      setUsers(res.data.users);
+      setUsers(res.data.user);
     } catch (error) {
       console.log(error.response?.data || error.message);
     }
@@ -19,6 +19,19 @@ const User = () => {
   useEffect(() => {
     getAllusers();
   }, []);
+
+  const handleDelete = async (id) =>{
+    try {
+      const res = await userAxios.delete(
+        `/admin/deleteUser/${id}`
+      );
+      console.log(res.data);
+
+      alert("User deleted sucessfully!");
+    } catch (error) {
+      console.log(error.response?.data || error.message);
+    }
+  }
   return (
     <>
       <div className="container mt-4">
@@ -56,12 +69,9 @@ const User = () => {
                   <td>{user.email}</td>
                   <td>{user.role}</td>
 
+                
                   <td>
-                    <button className="btn btn-primary btn-sm">Edit</button>
-                  </td>
-
-                  <td>
-                    <button className="btn btn-danger btn-sm ms-2">
+                    <button onClick={()=>handleDelete(user._id)} className="btn btn-danger btn-sm ms-2">
                       Delete
                     </button>
                   </td>
