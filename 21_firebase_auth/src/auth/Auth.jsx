@@ -1,29 +1,50 @@
 import React, { useState } from "react";
 import { Container, Form, Button, Card } from "react-bootstrap";
+import {
+  signInWithEmailAndPassword,
+  createUserWithEmailAndPassword,
+} from "firebase/auth";
+import {auth} from "../config/firebase";
 
 const Auth = () => {
-  const [data, setData] = useState({
+  const [auth, setAuth] = useState({
     email: "",
     password: "",
   });
-  const [isSignUp, setIsSignUp] = useState(false);
+  const [isLogin, setIsLogin] = useState(true);
 
   const handleChange = (field, e) => {
-    setData((prev) => {
+    setAuth((prev) => {
       return {
         ...prev,
         [field]: e.target.value,
       };
     });
   };
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
 
-    if (isSignUp) {
-      console.log("sign up data", data);
+    if (isLogin) {
+      const result = await signInWithEmailAndPassword(
+        auth,
+        authData.email,
+        authdata.password,
+      );
+      setUser(result.user);
     } else {
-      console.log("Login data", data);
+      const result = await createUserWithEmailAndPassword(
+        auth,
+        authData.email,
+        authData.password,
+      );
+      setUser(result.user.email);
     }
+
+    // if (isSignUp) {
+    //   console.log("sign up data", data);
+    // } else {
+    //   console.log("Login data", data);
+    // }
   };
   return (
     <>
@@ -31,7 +52,7 @@ const Auth = () => {
         <Card className="mx-auto p-4 shadow" style={{ maxWidth: "450px" }}>
           <Card.Body>
             <h1 className="text-center mb-4">
-              {isSignUp ? "Sign Up" : "Login Page"}
+              {isLogin ? "Sign Up" : "Login Page"}
             </h1>
 
             <Form onSubmit={handleSubmit}>
@@ -39,7 +60,7 @@ const Auth = () => {
                 <Form.Label>Email</Form.Label>
                 <Form.Control
                   type="email"
-                  value={data.email}
+                  value={auth.email}
                   onChange={(e) => handleChange("email", e)}
                   placeholder="Enter email"
                   required
@@ -50,7 +71,7 @@ const Auth = () => {
                 <Form.Label>Password</Form.Label>
                 <Form.Control
                   type="password"
-                  value={data.password}
+                  value={auth.password}
                   onChange={(e) => handleChange("password", e)}
                   placeholder="Enter password"
                   required
@@ -58,16 +79,16 @@ const Auth = () => {
               </Form.Group>
 
               <Button type="submit" className="w-100 mb-3">
-                {isSignUp ? "Sign Up" : "Login"}
+                {isLogin ? "Sign Up" : "Login"}
               </Button>
 
               <Button
                 type="button"
                 variant="outline-success"
                 className="w-100 mb-3"
-                onClick={() => setIsSignUp(!isSignUp)}
+                onClick={() => setIsLogin(!isLogin)}
               >
-                {isSignUp
+                {isLogin
                   ? "Already have an account? Login"
                   : "New user? Sign Up"}
               </Button>
