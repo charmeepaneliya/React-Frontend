@@ -1,6 +1,7 @@
 import React,{useState} from 'react';
 import { useNavigate,Link } from 'react-router-dom';
 import userAxios from '../api/userAxios';
+import { Button, Card, Container, Form, Row, Col } from 'react-bootstrap';
 
 
 const Login = () => {
@@ -40,19 +41,31 @@ const Login = () => {
     }
   }
   return (
-    <>
-      <h1>Login page</h1>
-      <form onSubmit={handleSubmit}>
-        <input type='email' name='email' placeholder='Enter Email' value={userData.email} onChange={handleChange} required/>
-
-        <br/><br/>
-        <input type='password' name='password' placeholder='Enter Password' value={userData.password} onChange={handleChange} required/>
-        <br/><br/>
-        <button type='submit'>Login</button>
-      </form>
-
-      <p>Don't have an account? <Link to="/register">Register</Link></p>
-    </>
+    <Container className="blogify-auth-page">
+      <Row className="justify-content-center">
+        <Col xs={12} sm={10} md={7} lg={5}>
+          <Card className="blogify-auth-card">
+            <Card.Body>
+              <span className="blogify-eyebrow">Welcome back</span>
+              <h1>Sign in to Blogify</h1>
+              <p className="blogify-form-intro">Pick up where you left off and find your next favorite read.</p>
+              <Form onSubmit={handleSubmit}>
+                <Form.Group className="mb-4">
+                  <Form.Label>Email</Form.Label>
+                  <Form.Control type="email" name="email" placeholder="Enter Email" value={userData.email} onChange={handleChange} required/>
+                </Form.Group>
+                <Form.Group className="mb-4">
+                  <Form.Label>Password</Form.Label>
+                  <Form.Control type="password" name="password" placeholder="Enter Password" value={userData.password} onChange={handleChange} required/>
+                </Form.Group>
+                <Button type="submit" className="blogify-primary-button w-100">Login</Button>
+              </Form>
+              <p className="blogify-auth-switch">Don't have an account? <Link to="/register">Register</Link></p>
+            </Card.Body>
+          </Card>
+        </Col>
+      </Row>
+    </Container>
   )
 }
 

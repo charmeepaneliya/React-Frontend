@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import blogAxios from "../api/blogAxios";
+import { Button, Card, Container, Form, Row, Col } from "react-bootstrap";
 
 const UpdateBlog = () => {
   const navigate = useNavigate();
@@ -98,54 +99,61 @@ const UpdateBlog = () => {
     }
   };
   return (
-    <>
-      <div className="container mt-4">
-        <h2>Update Blog</h2>
-
-        <form onSubmit={handleSubmit}>
-           <label>Title</label>
-          <input
-            type="text"
-            name="title"
-            value={blogData.title}
-            onChange={(e) => handleChange("title", e)}
-          />
-          <br />
-          <br />
-          <label>Description</label>
-          <textarea
-            name="description"
-            value={blogData.description}
-            onChange={(e) => handleChange("description", e)}
-          />
-          <br />
-          <br />
-          <label>Category</label>
-          <input
-            name="category"
-            value={blogData.category}
-            onChange={(e) => handleChange("category", e)}
-          />
-          <br />
-          <br />
-
-          <label>Old Image</label>
-          {oldImage && (
-            <img src={oldImage} alt="current blog" width="150"/>
-          )}
-          <br />
-          <br />
-
-          <label>Change Image</label>
-          <input type="file" accept="image/*" onChange={handleImage}/>
-          <br/>
-          <br/>
-
-          <button type="submit" disabled={loading}>{loading ? "Updatting...":"Update Blog"}</button>
-
-        </form>
-      </div>
-    </>
+    <Container className="blogify-page blogify-form-page">
+      <Row className="justify-content-center">
+        <Col xs={12} lg={8} xl={7}>
+          <Card className="blogify-form-card">
+            <Card.Body>
+              <span className="blogify-eyebrow">Polish your story</span>
+              <h1 className="blogify-form-title">Update blog</h1>
+              <p className="blogify-form-intro">Make changes to your post and keep your readers up to date.</p>
+              <Form onSubmit={handleSubmit}>
+                <Form.Group className="mb-4">
+                  <Form.Label>Title</Form.Label>
+                  <Form.Control
+                    type="text"
+                    name="title"
+                    value={blogData.title}
+                    onChange={(e) => handleChange("title", e)}
+                  />
+                </Form.Group>
+                <Form.Group className="mb-4">
+                  <Form.Label>Description</Form.Label>
+                  <Form.Control
+                    as="textarea"
+                    rows={6}
+                    name="description"
+                    value={blogData.description}
+                    onChange={(e) => handleChange("description", e)}
+                  />
+                </Form.Group>
+                <Form.Group className="mb-4">
+                  <Form.Label>Category</Form.Label>
+                  <Form.Control
+                    name="category"
+                    value={blogData.category}
+                    onChange={(e) => handleChange("category", e)}
+                  />
+                </Form.Group>
+                <Form.Group className="mb-4">
+                  <Form.Label>Old Image</Form.Label>
+                  {oldImage && (
+                    <img src={oldImage} alt="current blog" className="blogify-current-image" />
+                  )}
+                </Form.Group>
+                <Form.Group className="mb-4">
+                  <Form.Label>Change Image</Form.Label>
+                  <Form.Control type="file" accept="image/*" onChange={handleImage} />
+                </Form.Group>
+                <Button type="submit" disabled={loading} className="blogify-primary-button">
+                  {loading ? "Updatting..." : "Update Blog"}
+                </Button>
+              </Form>
+            </Card.Body>
+          </Card>
+        </Col>
+      </Row>
+    </Container>
   );
 };
 

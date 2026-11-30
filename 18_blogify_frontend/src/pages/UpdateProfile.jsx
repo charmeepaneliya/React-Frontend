@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import userAxios from '../api/userAxios';
+import { Button, Card, Container, Form, Row, Col } from 'react-bootstrap';
 
 const UpdateProfile = () => {
     const navigate = useNavigate();
@@ -69,70 +70,49 @@ const UpdateProfile = () => {
         }
     };
   return (
-    <>
-      <div className="container mt-4">
-            <h2>Update Profile</h2>
-
-            <form onSubmit={handleSubmit}>
-                <div className="mb-3">
-                    <label>Name</label>
-                    <input
-                        type="text"
-                        name="name"
-                        value={user.name}
-                        onChange={handleChange}
-                        className="form-control"
-                    />
-                </div>
-
-                <div className="mb-3">
-                    <label>Phone</label>
-                    <input
-                        type="text"
-                        name="phone"
-                        value={user.phone}
-                        onChange={handleChange}
-                        className="form-control"
-                    />
-                </div>
-
-                <div className="mb-3">
-                    <label>Address</label>
-                    <input
-                        type="text"
-                        name="address"
-                        value={user.address}
-                        onChange={handleChange}
-                        className="form-control"
-                    />
-                </div>
-
-                <div className="mb-3">
-                    <label>Profile Picture</label>
-                    <input
-                        type="file"
-                        accept="image/*"
-                        className="form-control"
-                        onChange={(e) =>
-                            setProfilePic(e.target.files[0])
-                        }
-                    />
-                </div>
-
-                <button type="submit" className="btn btn-primary">
-                    Update Profile
-                </button>
-
-                <button
-                    type="button"
-                    className="btn btn-secondary ms-2"
-                    onClick={() => navigate("/profile")}
+    <Container className="blogify-page blogify-form-page">
+      <Row className="justify-content-center">
+        <Col xs={12} lg={8} xl={7}>
+          <Card className="blogify-form-card">
+            <Card.Body>
+              <span className="blogify-eyebrow">Keep your details current</span>
+              <h1 className="blogify-form-title">Update profile</h1>
+              <p className="blogify-form-intro">A few details help your readers get to know you.</p>
+              <Form onSubmit={handleSubmit}>
+                <Form.Group className="mb-4">
+                  <Form.Label>Name</Form.Label>
+                  <Form.Control type="text" name="name" value={user.name} onChange={handleChange} />
+                </Form.Group>
+                <Form.Group className="mb-4">
+                  <Form.Label>Phone</Form.Label>
+                  <Form.Control type="text" name="phone" value={user.phone} onChange={handleChange} />
+                </Form.Group>
+                <Form.Group className="mb-4">
+                  <Form.Label>Address</Form.Label>
+                  <Form.Control type="text" name="address" value={user.address} onChange={handleChange} />
+                </Form.Group>
+                <Form.Group className="mb-4">
+                  <Form.Label>Profile Picture</Form.Label>
+                  <Form.Control
+                    type="file"
+                    accept="image/*"
+                    onChange={(e) => setProfilePic(e.target.files[0])}
+                  />
+                </Form.Group>
+                <Button type="submit" className="blogify-primary-button">Update Profile</Button>
+                <Button
+                  type="button"
+                  className="blogify-cancel-button ms-2"
+                  onClick={() => navigate("/profile")}
                 >
-                    Cancel
-                </button>
-            </form>
-        </div>
-    </>
+                  Cancel
+                </Button>
+              </Form>
+            </Card.Body>
+          </Card>
+        </Col>
+      </Row>
+    </Container>
   )
 }
 

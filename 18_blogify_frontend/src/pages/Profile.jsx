@@ -2,6 +2,15 @@ import React, { useEffect, useState } from "react";
 import userAxios from "../api/userAxios";
 import blogAxios from "../api/blogAxios";
 import { useNavigate } from "react-router-dom";
+import {
+  Badge,
+  Button,
+  Card,
+  Container,
+  Image,
+  Row,
+  Col,
+} from "react-bootstrap";
 
 const Profile = () => {
   const navigate = useNavigate();
@@ -40,7 +49,17 @@ const Profile = () => {
   };
 
   useEffect(() => {
-    getProfile();
+    const savedUser = JSON.parse(localStorage.getItem("user"));
+
+    if (savedUser) {
+      setUser(savedUser);
+    }
+
+    const token = localStorage.getItem("token");
+
+    if (token) {
+      getProfile();
+    }
   }, []);
 
   const handleDelete = async (id) => {
@@ -55,50 +74,112 @@ const Profile = () => {
     }
   };
   return (
-    <>
-      <div className="container mt-4">
-        <h2>My Profile</h2>
-
-        {user && (
+    <Container className="blogify-page blogify-profile-page">
+      <section className="blogify-profile-card">
+        <div className="blogify-profile-identity">
+          {user?.profilePic ? (
+            <Image
+              src={user.profilePic}
+              alt={user.name}
+              roundedCircle
+              className="blogify-profile-avatar"
+            />
+          ) : (
+            <div
+              className="blogify-profile-avatar blogify-avatar-placeholder"
+              aria-hidden="true"
+            >
+              {user?.name?.charAt(0)}
+            </div>
+          )}
           <div>
-            {user.profilePic && (
-              <img
-                src={user.profilePic}
-                alt={user.name}
-                width={100}
-                height={100}
-              />
-            )}
-            <p>Name:{user.name}</p>
-            <p>Email:{user.email}</p>
-            <p>Role:{user.role}</p>
-            <button onClick={()=>navigate("/update-profile")}>Edit Profile</button>
+            <span className="blogify-eyebrow">Your space</span>
+            <h1>My Profile</h1>
+            {user && <p className="blogify-profile-name">{user.name}</p>}
+          </div>
+        </div>
+        {user && (
+          <div className="blogify-profile-details">
+            <div>
+              <span className="blogify-detail-label">Email</span>
+              <p>{user.email}</p>
+            </div>
+            <div>
+              <span className="blogify-detail-label">Phone</span>
+              <p>{user.phone || "Not provided"}</p>
+            </div>
+
+            <div>
+              <span className="blogify-detail-label">Address</span>
+              <p>{user.address || "Not provided"}</p>
+            </div>
+            <div>
+              <span className="blogify-detail-label">Role</span>
+              <p>{user.role}</p>
+            </div>
+            <Button
+              onClick={() => navigate("/update-profile")}
+              className="blogify-secondary-button"
+            >
+              Edit Profile
+            </Button>
           </div>
         )}
+      </section>
+      <div className="blogify-section-heading blogify-profile-post-heading">
+        <div>
+          <span className="blogify-eyebrow">Your writing</span>
+          <h2>My Blogs</h2>
+        </div>
       </div>
-      <hr />
-
-      <h2>My Blogs</h2>
       {myBlogs.length === 0 ? (
-        <p>you have not added any blogs yet.</p>
+        <div className="blogify-empty-state">
+          <h3>Your stories will live here</h3>
+          <p>You have not added any blogs yet.</p>
+        </div>
       ) : (
-        myBlogs.map((blog) => (
-          <div key={blog._id}>
-            <h3>{blog.title}</h3>
-            <p>{blog.description}</p>
-            <p>Category:{blog.category}</p>
-
-            {blog.image && <img src={blog.image} alt={blog.name} width={200} />}
-
-            <button onClick={() => navigate(`/update/${blog._id}`)}>
-              Edit
-            </button>
-            <button onClick={() => handleDelete(blog._id)}>Delete</button>
-            
-          </div>
-        ))
+        <Row className="g-4">
+          {myBlogs.map((blog) => (
+            <Col key={blog._id} xs={12} md={6} lg={4}>
+              <Card className="blogify-post-card h-100">
+                {blog.image && (
+                  <Card.Img
+                    src={blog.image}
+                    alt={blog.name}
+                    className="blogify-post-image"
+                  />
+                )}
+                <Card.Body className="d-flex flex-column">
+                  <Badge className="blogify-category align-self-start">
+                    {blog.category}
+                  </Badge>
+                  <Card.Title as="h3" className="blogify-post-title">
+                    {blog.title}
+                  </Card.Title>
+                  <Card.Text className="blogify-post-description">
+                    {blog.description}
+                  </Card.Text>
+                  <div className="blogify-card-actions mt-auto">
+                    <Button
+                      onClick={() => navigate(`/update/${blog._id}`)}
+                      className="blogify-secondary-button"
+                    >
+                      Edit
+                    </Button>
+                    <Button
+                      onClick={() => handleDelete(blog._id)}
+                      variant="outline-danger"
+                    >
+                      Delete
+                    </Button>
+                  </div>
+                </Card.Body>
+              </Card>
+            </Col>
+          ))}
+        </Row>
       )}
-    </>
+    </Container>
   );
 };
 
