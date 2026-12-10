@@ -1,0 +1,27 @@
+
+.trip-image {
+  overflow: hidden;
+  border-radius: 16px;
+}
+
+
+.trip-card {
+  border: none !important;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.12) !important;
+  transition: all 0.3s ease !important;
+}
+
+.trip-card:hover {
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18) !important;
+  transform: translateY(-5px) !important;
+}
+
+.trip-card .badge {
+  background: var(--deep-ocean) !important;
+  color: var(--sunset-amber) !important;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 6px 10px !important;
+  border-radius: 50px !important;
+  
+}

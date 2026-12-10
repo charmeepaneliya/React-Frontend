@@ -1,0 +1,79 @@
+:root {
+  --deep-ocean: #162c35;
+  --sunset-amber: #e5a66a;
+  --warm-ivory: #f6ebdc;
+  --sage: #8ba99a;
+  --coral: #d66d53;
+
+  --text-dark: #162c35;
+  --text-light: #f6ebdc;
+  --body-bg: #f6ebdc;
+}
+
+body {
+  background-color: var(--body-bg);
+  color: var(--text-dark);
+  font-family: "Poppins", sans-serif;
+}
+
+/* Navbar */
+
+.navbar {
+  background-color: var(--deep-ocean);
+}
+.navbar-brand{
+  color: var(--sunset-amber) !important;
+}
+.navbar .nav-link{
+  color:var(--warm-ivory) !important
+}
+.navbar .nav-link:hover{
+  color:var(--sunset-amber) !important
+}
+/* Navbar Toggle */
+
+.navbar-toggler {
+  border-color: var(--sunset-amber) !important;
+}
+
+.navbar-toggler-icon {
+  filter: brightness(0) invert(1);
+}
+
+/* Main buttons */
+.btn-primary {
+  background-color: var(--sunset-amber) !important;
+  border: none !important;
+  color: var(--deep-ocean) !important;
+}
+.btn-primary:hover {
+  background-color: var(--coral) !important;
+  color: white !important;
+}
+
+/* Cards */
+.card {
+  background-color: var(--deep-ocean);
+  border: none;
+  border-radius: 18px;
+  box-shadow: 0 5px 20px rgba(22, 44, 53, 0.1);
+  color:var(--warm-ivory)
+}
+.card-title{
+  color: var(--sunset-amber);
+}
+.card-text{
+  color:var(--warm-ivory)
+}
+
+/* Hedings */
+
+h1,h2,h3{
+    color:var(--deep-ocean);
+}
+
+/* Accent */
+
+.accent-text{
+    color:var(--coral)
+}
