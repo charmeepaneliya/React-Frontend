@@ -4,6 +4,7 @@ import MainLayout from './routes/MainLayout.jsx'
 import CarouselComponent from './components/pages/Home'
 import Trips from './components/pages/Trips.jsx'
 import TripDetails from './components/pages/TripDetails.jsx'
+import Login from './components/pages/Login.jsx'
 
 
 const App = () => {
@@ -24,6 +25,10 @@ const App = () => {
         {
           path:"trips/:id",
           element:<TripDetails/>
+        },
+        {
+          path:"auth",
+          element:<Login/>
         }
       ]
     }

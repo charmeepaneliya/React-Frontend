@@ -1,0 +1,41 @@
+.badge1{
+    background-color:var(--sage) !important;
+
+    color:var(--deep-ocean) !important
+}
+.badge2{
+    background-color:var(--sunset-amber) !important;
+
+    color:var(--deep-ocean) !important
+}
+.badge3{
+    background-color:var(--coral) !important;
+
+    color:var(--deep-ocean) !important
+}
+.back-button{
+    border-color: var(--deep-ocean);
+    color: var(--deep-ocean);
+}
+.back-button:hover{
+    background-color: var(--sunset-amber);
+    color: var(--deep-ocean);
+    border-color: var(--sunset-amber);
+}
+
+.booknow{
+    border-color: var(--sage);
+    color: var(--sage);
+}
+.booknow:hover{
+    background-color: var(--sage);
+    color: var(--warm-ivory);
+}
+
+.inquirynow{
+      border-color: var(--sunset-amber);
+    color: var(--sunset-amber);
+}
+.inquirynow:hover{
+    background-color:var(--sunset-amber) ;
+}

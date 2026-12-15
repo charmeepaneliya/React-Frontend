@@ -17,8 +17,8 @@ const Trips = () => {
             return (
               <Col key={t.id} xs={12} sm={6} lg={4}>
                 <Card
-                  style={{ width: "20rem", height: "30rem" }}
-                  className="rounded-5 boreder-0 trip-card"
+                  // style={{ width: "20rem", height: "30rem" }}
+                  className="rounded-5 boreder-0 trip-card h-100 w-100"
                 >
                   <div className="position-relative trip-image img-wrapper">
                     <Card.Img
