@@ -1,13 +1,44 @@
-import React from 'react'
-import { useParams } from 'react-router-dom'
+import React, { useEffect, useState } from 'react'
+import { useNavigate, useParams } from 'react-router-dom'
 import {trips} from "../../data/trip.js";
 import { Card, Col, Container, Row,Image, Badge, ListGroup,Accordion, Button, AccordionButton} from 'react-bootstrap';
 import "../../style/tripDetails.css";
+import { onAuthStateChanged } from 'firebase/auth';
+import { firebaseAuth } from '../config/firebase.js';
+
+
 
 const TripDetails = () => {
     const {id} = useParams();
+    const navigate = useNavigate();
+
+    const [user,setUser]=useState(null);
 
     const trip = trips.find((t)=>t.id === Number(id));
+
+    useEffect(()=>{
+      const unsubscribe = onAuthStateChanged(firebaseAuth,(currentUser)=>{
+          setUser(currentUser);
+      });
+
+      return () =>unsubscribe(); 
+    },[]);
+
+    const handleBooking = () =>{
+      if(!user){
+        navigate("/auth");
+        return;
+      }
+      console.log("user can book trip");
+    }
+
+    const handleInquiry = ()=>{
+      if(!user){
+        navigate("/auth");
+        return;
+      }
+      console.log("user can send inquiry");
+    }
   return (
     <>
     <Container>
@@ -48,7 +79,7 @@ const TripDetails = () => {
               <Card className="mt-3 p-3 shadow">
               <h5>Itinerary</h5>
 
-              <Accordion  >
+              <Accordion>
                 {trip.itinerary.map((t, index) => {
                   return (
                     <Accordion.Item className='rounded-4 p-2' eventKey={index} key={index} style={{backgroundColor:"var(--deep-ocean)",color:"var(--sunset-amber)",borderColor:"var(--deep-ocean)"}}>
@@ -108,8 +139,8 @@ const TripDetails = () => {
               <h5 className="mb-3">{trip.duration}</h5>
 
               <div className="d-grid gap-2">
-                <Button className='booknow' variant="outline-success">Book now</Button>
-                <Button className='inquirynow' variant="outline-secondary">Inquiry now </Button>
+                <Button onClick={handleBooking} type='button' className='booknow' variant="outline-success">Book now</Button>
+                <Button onClick={handleInquiry} type='button' className='inquirynow' variant="outline-secondary">Inquiry now </Button>
               </div>
             </Card>
           </Col>

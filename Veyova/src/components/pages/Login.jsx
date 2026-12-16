@@ -16,8 +16,10 @@ import {
 } from "firebase/auth";
 
 import { firebaseAuth, googleAuthProvider } from "../config/firebase";
+import { useNavigate } from "react-router-dom";
 
 const Login = () => {
+  const navigate = useNavigate();
   const [isLogin, setLogin] = useState(true);
 
   const [auth, SetAuth] = useState({
@@ -38,28 +40,35 @@ const Login = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    try {
+      if (isLogin) {
+        const result = await signInWithEmailAndPassword(
+          firebaseAuth,
+          auth.email,
+          auth.password,
+        );
 
-    if (isLogin) {
-      const result = await signInWithEmailAndPassword(
-        firebaseAuth,
-        auth.email,
-        auth.password,
-      );
+        console.log(" login result", result);
 
-      console.log(" login result", result);
+        setUser(result.user.email);
+      } else {
+        const result = await createUserWithEmailAndPassword(
+          firebaseAuth,
+          auth.email,
+          auth.password,
+        );
 
-      setUser(result.user.email);
-    } else {
-      const result = await createUserWithEmailAndPassword(
-        firebaseAuth,
-        auth.email,
-        auth.password,
-      );
+        console.log(" sign up result", result);
 
-      console.log(" sign up result", result);
+        setUser(result.user.email);
 
-      setUser(result.user.email);
+        navigate("/trips");
+      }
+    } catch (error) {
+      console.log("Authentication error",error.message);
     }
+
+    
   };
 
   const handleGoogleLogin = async () => {
@@ -68,6 +77,8 @@ const Login = () => {
     console.log(" login result", result);
 
     setUser(result.user.email);
+
+    navigate("/trips");
   };
   return (
     <>
