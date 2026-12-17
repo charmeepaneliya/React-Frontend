@@ -10,12 +10,15 @@
   height: 100%;
   min-height: 480px;
   border: none !important;
-  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.12) !important;
+  /* box-shadow: 0 5px 20px rgba(0, 0, 0, 0.12) !important; */
+  box-shadow: rgba(0, 0, 0, 0.16) 0px 3px 6px, rgba(0, 0, 0, 0.23) 0px 3px 6px !important;
+  
   transition: all 0.3s ease !important;
 }
 
 .trip-card:hover {
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18) !important;
+  /* box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18) !important; */
+  box-shadow: rgba(0, 0, 0, 0.25) 0px 14px 28px, rgba(0, 0, 0, 0.22) 0px 10px 10px !important;
   transform: translateY(-5px) !important;
 }
 

@@ -9,6 +9,9 @@
   --text-light: #f6ebdc;
   --body-bg: #f6ebdc;
 }
+*{
+  font-family: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif !important;
+}
 
 body {
   background-color: var(--body-bg);
@@ -19,16 +22,25 @@ body {
 /* Navbar */
 
 .navbar {
-  background-color: var(--deep-ocean);
+  background-color: #f6ebdcba;
+  backdrop-filter: blur(10px);
 }
 .navbar-brand{
-  color: var(--sunset-amber) !important;
+  color: var(--deep-ocean) !important;
+  text-shadow: #d66d53 !important;
+  font-weight: 800;
+  font-family: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif !important;
+  font-size: 30px;
 }
 .navbar .nav-link{
-  color:var(--warm-ivory) !important
+  color:var(--text-dark) !important;
+  font-size: 18px;
+  font-weight: 550;
+  opacity: 85%;
+  
 }
 .navbar .nav-link:hover{
-  color:var(--sunset-amber) !important
+  color:var(--coral) !important
 }
 /* Navbar Toggle */
 

@@ -1,6 +1,9 @@
 import React, { lazy, Suspense } from 'react'
 import { BrowserRouter, createBrowserRouter, RouterProvider } from 'react-router-dom'
 import MainLayout from './routes/MainLayout.jsx'
+import Booking from './components/pages/Booking.jsx';
+import Inquiry from './components/pages/Inquiry.jsx';
+import { Spinner } from 'react-bootstrap';
 // import CarouselComponent from './components/pages/Home'
 // import Trips from './components/pages/Trips.jsx'
 // import TripDetails from './components/pages/TripDetails.jsx'
@@ -34,13 +37,24 @@ const App = () => {
         {
           path:"auth",
           element:<Login/>
+        },
+        {
+          path:"booking/:id",
+          element:<Booking/>
+        },
+        {
+          path:"Inquiry/:id",
+          element:<Inquiry/>
         }
       ]
     }
   ])
   return (
     <>
-    <Suspense fallback={<h3 className='text-center mt-5'>Loading...</h3>}>
+    <Suspense fallback={<div className='d-flex justify-content-center align-items-center min-vh-100'>
+            <Spinner animation="grow" style={{color:"var(--deep-ocean)"}} />
+
+    </div>}>
       <RouterProvider router={router}></RouterProvider>
     </Suspense>
       

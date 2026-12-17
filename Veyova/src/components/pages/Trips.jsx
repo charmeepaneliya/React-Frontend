@@ -12,13 +12,19 @@ const Trips = () => {
   return (
     <>
       <Container className="mt-5 mb-5">
-        <Row className=" g-4">
+        <Row className='mt-4 mb-4'>
+                <Col>
+                  <h1 className="display-5 fw-bolder">Find Your Next Journey</h1>
+                  <h5 className="text-secondary mt-3">Filter by destination, impact type, or duration to find the perfect sustainable adventure.</h5>
+                </Col>
+              </Row>
+        <Row className=" g-4 mt-3">
           {trips.map((t) => {
             return (
               <Col key={t.id} xs={12} sm={6} lg={4}>
                 <Card
                   // style={{ width: "20rem", height: "30rem" }}
-                  className="rounded-5 boreder-0 trip-card h-100 w-100"
+                  className="rounded-4 boreder-0 trip-card h-100 w-100"
                 >
                   <div className="position-relative trip-image img-wrapper">
                     <Card.Img
@@ -28,10 +34,10 @@ const Trips = () => {
                         width: "100%",
                         height: "250px",
                         objectFit: "cover",
-                        padding:"10px",
+                        padding:"7px",
                         
                       }}
-                      className="trip-img rounded-5"
+                      className="trip-img rounded-4"
                     />
                     <Badge
                       bg="warning"

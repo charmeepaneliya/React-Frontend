@@ -62,23 +62,31 @@ const Login = () => {
 
         setUser(result.user.email);
 
-        navigate("/trips");
+        
       }
+
+      navigate("/trips");
     } catch (error) {
       console.log("Authentication error",error.message);
     }
+    
 
     
   };
 
   const handleGoogleLogin = async () => {
-    const result = await signInWithPopup(firebaseAuth, googleAuthProvider);
+    try {
+      const result = await signInWithPopup(firebaseAuth, googleAuthProvider);
 
     console.log(" login result", result);
 
     setUser(result.user.email);
 
     navigate("/trips");
+    } catch (error) {
+      console.log("Google login error",error.message);
+    }
+    
   };
   return (
     <>
