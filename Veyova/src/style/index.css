@@ -21,7 +21,7 @@ body {
 
 /* Navbar */
 
-.navbar {
+/* .navbar {
   background-color: #f6ebdcba;
   backdrop-filter: blur(10px);
 }
@@ -41,16 +41,16 @@ body {
 }
 .navbar .nav-link:hover{
   color:var(--coral) !important
-}
+} */
 /* Navbar Toggle */
 
-.navbar-toggler {
+/* .navbar-toggler {
   border-color: var(--sunset-amber) !important;
 }
 
 .navbar-toggler-icon {
   filter: brightness(0) invert(1);
-}
+} */
 
 /* Main buttons */
 .btn-primary {

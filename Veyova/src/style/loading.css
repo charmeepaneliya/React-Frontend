@@ -1,0 +1,245 @@
+
+.travel-loader {
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 50% 40%, #284650 0%, transparent 45%),
+    var(--deep-ocean);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: var(--warm-ivory);
+  overflow: hidden;
+  position: relative;
+}
+
+.loader-content {
+  text-align: center;
+  position: relative;
+  z-index: 2;
+  padding: 30px 15px;
+}
+
+/* Globe Animation */
+
+.globe-wrapper {
+  width: 155px;
+  height: 155px;
+  position: relative;
+  margin: 0 auto 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.globe-circle {
+  width: 105px;
+  height: 105px;
+  border-radius: 50%;
+  border: 2px solid var(--sage);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-size: 65px;
+  color: var(--sunset-amber);
+
+  background: rgba(139, 169, 154, 0.08);
+  box-shadow: 0 0 35px rgba(229, 166, 106, 0.2);
+
+  animation: globePulse 3s ease-in-out infinite;
+}
+
+/* Orbit */
+
+.globe-orbit {
+  position: absolute;
+  border: 1px solid rgba(229, 166, 106, 0.5);
+  border-radius: 50%;
+}
+
+.orbit-one {
+  width: 150px;
+  height: 65px;
+  transform: rotate(-30deg);
+  animation: orbitRotate 5s linear infinite;
+}
+
+.orbit-two {
+  width: 150px;
+  height: 65px;
+  transform: rotate(60deg);
+  animation: orbitReverse 7s linear infinite;
+}
+
+/* Flying Airplane */
+
+.flying-plane {
+  position: absolute;
+  top: 5px;
+  right: 10px;
+
+  font-size: 27px;
+  color: var(--sunset-amber);
+
+  animation: planeFly 3s ease-in-out infinite;
+}
+
+/* Brand */
+
+.loader-brand {
+  font-size: clamp(38px, 7vw, 55px);
+  font-weight: 800;
+  letter-spacing: 12px;
+  color: var(--warm-ivory);
+
+  animation: brandGlow 2s ease-in-out infinite alternate;
+}
+
+.loader-subtitle {
+  font-size: 11px;
+  letter-spacing: 4px;
+  color: var(--sunset-amber);
+  margin-top: 8px;
+  margin-bottom: 45px;
+}
+
+/* Loading Text */
+
+.loader-title {
+  font-size: clamp(24px, 5vw, 34px);
+  font-weight: 700;
+  color: var(--warm-ivory);
+}
+
+.loader-description {
+  font-size: 14px;
+  color: var(--sage);
+  margin-top: 12px;
+}
+
+/* Progress Bar */
+
+.loader-progress {
+  width: min(320px, 75vw);
+  height: 5px;
+
+  margin: 28px auto;
+  border-radius: 20px;
+
+  background: rgba(139, 169, 154, 0.2);
+  overflow: hidden;
+}
+
+.loader-progress-bar {
+  width: 40%;
+  height: 100%;
+
+  border-radius: 20px;
+  background: linear-gradient(
+    90deg,
+    var(--coral),
+    var(--sunset-amber)
+  );
+
+  animation: progressMove 2s ease-in-out infinite;
+}
+
+/* Bottom Text */
+
+.loader-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+
+  color: var(--sage);
+  font-size: 13px;
+  letter-spacing: 1px;
+}
+
+.loader-bottom svg {
+  color: var(--sunset-amber);
+  font-size: 18px;
+}
+
+/* Animations */
+
+@keyframes globePulse {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 0 20px rgba(229, 166, 106, 0.15);
+  }
+  50% {
+    transform: scale(1.08);
+    box-shadow: 0 0 40px rgba(229, 166, 106, 0.4);
+  }
+}
+
+@keyframes orbitRotate {
+  from { transform: rotate(-30deg); }
+  to { transform: rotate(330deg); }
+}
+
+@keyframes orbitReverse {
+  from { transform: rotate(60deg); }
+  to { transform: rotate(-300deg); }
+}
+
+@keyframes planeFly {
+  0%, 100% {
+    transform: translate(0, 0) rotate(-15deg);
+  }
+  50% {
+    transform: translate(12px, -12px) rotate(5deg);
+  }
+}
+
+@keyframes brandGlow {
+  from {
+    text-shadow: 0 0 5px rgba(229, 166, 106, 0.1);
+  }
+  to {
+    text-shadow: 0 0 20px rgba(229, 166, 106, 0.4);
+  }
+}
+
+@keyframes progressMove {
+  0% { transform: translateX(-110%); }
+  100% { transform: translateX(260%); }
+}
+
+/* Mobile Responsive */
+
+@media (max-width: 576px) {
+  .loader-subtitle {
+    letter-spacing: 2px;
+    font-size: 9px;
+  }
+
+  .loader-title {
+    font-size: 25px;
+  }
+
+  .loader-description {
+    font-size: 12px;
+  }
+
+  .loader-brand {
+    letter-spacing: 8px;
+  }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  .globe-circle,
+  .globe-orbit,
+  .flying-plane,
+  .loader-brand,
+  .loader-progress-bar {
+    animation: none;
+  }
+}

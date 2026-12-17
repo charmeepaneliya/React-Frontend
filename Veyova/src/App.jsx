@@ -4,10 +4,8 @@ import MainLayout from './routes/MainLayout.jsx'
 import Booking from './components/pages/Booking.jsx';
 import Inquiry from './components/pages/Inquiry.jsx';
 import { Spinner } from 'react-bootstrap';
-// import CarouselComponent from './components/pages/Home'
-// import Trips from './components/pages/Trips.jsx'
-// import TripDetails from './components/pages/TripDetails.jsx'
-// import Login from './components/pages/Login.jsx'
+import ErrorPage from './components/ui/ErrorPage.jsx';
+import Loading from './components/ui/Loading.jsx';
 
 const CarouselComponent = lazy(()=>import("./components/pages/Home.jsx"));
 const Trips = lazy(()=>import("./components/pages/Trips.jsx"));
@@ -21,6 +19,7 @@ const App = () => {
     {
       path:"/",
       element:<MainLayout/>,
+      errorElement:<ErrorPage/>,
       children:[
         {
           index:true,
@@ -45,16 +44,14 @@ const App = () => {
         {
           path:"Inquiry/:id",
           element:<Inquiry/>
-        }
+        },
+        
       ]
     }
   ])
   return (
     <>
-    <Suspense fallback={<div className='d-flex justify-content-center align-items-center min-vh-100'>
-            <Spinner animation="grow" style={{color:"var(--deep-ocean)"}} />
-
-    </div>}>
+    <Suspense fallback={<Loading/>}>
       <RouterProvider router={router}></RouterProvider>
     </Suspense>
       

@@ -1,0 +1,49 @@
+
+.error-page {
+  background-color: var(--deep-ocean);
+}
+
+.error-card {
+  background-color: #203b45;
+  color: var(--warm-ivory);
+  box-shadow: 0 15px 45px rgba(0, 0, 0, 0.25);
+}
+
+.error-icon {
+  color: var(--sage);
+}
+
+.error-code {
+  font-size: clamp(100px, 18vw, 160px);
+  color: var(--sunset-amber);
+  line-height: 1;
+}
+
+.error-title {
+  color: var(--warm-ivory);
+  font-size: 30px;
+}
+
+.error-description {
+  color: var(--sage);
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+.error-home-btn {
+  background-color: var(--sunset-amber) !important;
+  color: var(--deep-ocean) !important;
+  border: none !important;
+  transition: 0.3s;
+}
+
+.error-home-btn:hover {
+  background-color: var(--coral) !important;
+  color: var(--warm-ivory) !important;
+}
+
+.error-footer {
+  color: var(--sage);
+  font-size: 12px;
+  letter-spacing: 2px;
+}
