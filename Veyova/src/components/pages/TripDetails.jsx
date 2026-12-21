@@ -1,10 +1,10 @@
-import React, { useEffect, useState } from 'react'
+import { useContext } from 'react';
+import { AuthContext } from '../../context/AuthContext.jsx';
 import { useNavigate, useParams } from 'react-router-dom'
 import {trips} from "../../data/trip.js";
 import { Card, Col, Container, Row,Image, Badge, ListGroup,Accordion, Button, AccordionButton} from 'react-bootstrap';
 import "../../style/tripDetails.css";
-import { onAuthStateChanged } from 'firebase/auth';
-import { firebaseAuth } from '../config/firebase.js';
+
 
 
 
@@ -12,19 +12,14 @@ const TripDetails = () => {
     const {id} = useParams();
     const navigate = useNavigate();
 
-    const [user,setUser]=useState(null);
+    const {user,loading} = useContext(AuthContext);
 
     const trip = trips.find((t)=>t.id === Number(id));
 
-    useEffect(()=>{
-      const unsubscribe = onAuthStateChanged(firebaseAuth,(currentUser)=>{
-          setUser(currentUser);
-      });
-
-      return () =>unsubscribe(); 
-    },[]);
+    
 
     const handleBooking = () =>{
+      if(loading) return;
       if(!user){
         navigate("/auth");
         return;
@@ -34,6 +29,7 @@ const TripDetails = () => {
     };
 
     const handleInquiry = ()=>{
+      if(loading) return;
       if(!user){
         navigate("/auth");
         return;
@@ -65,12 +61,12 @@ const TripDetails = () => {
             </div>
 
              <Card className="mt-3 p-3 shadow">
-              <h5 style={{color:"var(--sunset-amber"}}>Overview</h5>
+              <h5 style={{color:"var(--sunset-amber)"}}>Overview</h5>
               <h6>{trip.overview}</h6>
             </Card>
 
             <Card className="mt-3 p-3 shadow" >
-              <h5 style={{color:"var(--sunset-amber"}}>Highlights</h5>
+              <h5 style={{color:"var(--sunset-amber)"}}>Highlights</h5>
 
               <ListGroup variant="flush" className="mt-3" >
                 {trip.highlights.map((t) => {
@@ -80,7 +76,7 @@ const TripDetails = () => {
             </Card>
 
               <Card className="mt-3 p-3 shadow">
-              <h5 style={{color:"var(--sunset-amber"}}>Itinerary</h5>
+              <h5 style={{color:"var(--sunset-amber)"}}>Itinerary</h5>
 
               <Accordion>
                 {trip.itinerary.map((t, index) => {
@@ -99,7 +95,7 @@ const TripDetails = () => {
              <Row>
               <Col lg={6}>
                 <Card className="mt-3 p-3 shadow">
-                  <h6 style={{color:"var(--sunset-amber"}}>Inclusion</h6>
+                  <h6 style={{color:"var(--sunset-amber)"}}>Inclusion</h6>
                   <ListGroup variant="flush">
                     {trip.inclusions.map((t) => {
                       return <ListGroup.Item style={{backgroundColor:"var(--deep-ocean)",color:"var(--warm-ivory)"}}>✅ {t}</ListGroup.Item>;
@@ -109,7 +105,7 @@ const TripDetails = () => {
               </Col>
               <Col lg={6}>
                 <Card className="mt-3 p-3 shadow">
-                  <h6 style={{color:"var(--sunset-amber"}}>Exclusions</h6>
+                  <h6 style={{color:"var(--sunset-amber)"}}>Exclusions</h6>
                   <ListGroup variant="flush">
                     {trip.exclusions.map((t) => {
                       return <ListGroup.Item style={{backgroundColor:"var(--deep-ocean)",color:"var(--warm-ivory)"}}> ❌ {t}</ListGroup.Item>;
@@ -120,7 +116,7 @@ const TripDetails = () => {
             </Row>
 
             <Card className="mt-3 p-3 shadow">
-              <h5 style={{color:"var(--sunset-amber"}}>Best time to visit</h5>
+              <h5 style={{color:"var(--sunset-amber)"}}>Best time to visit</h5>
               <h6>{trip.bestTimeToVisit}</h6>
             </Card>
 
@@ -137,10 +133,10 @@ const TripDetails = () => {
 
         <Col lg={4} className="mt-5">
             <Card className="mt-2 p-3 shadow sticky-top" style={{ top: "80px" }} >
-              <p className='mt-3'style={{color:"var(--sunset-amber"}}>Price per person</p>
+              <p className='mt-3'style={{color:"var(--sunset-amber)"}}>Price per person</p>
               <h3 className='' style={{color:"var(--warm-ivory)"}}>₹ {trip.price} </h3>
 
-              <h5 className="mb-4 mt-3"> <span className='pe-2 fs-5' style={{color:"var(--sunset-amber"}}>Duration:</span>  {trip.duration}</h5>
+              <h5 className="mb-4 mt-3"> <span className='pe-2 fs-5' style={{color:"var(--sunset-amber)"}}>Duration:</span>  {trip.duration}</h5>
 
               <div className="d-grid gap-2">
                 <Button onClick={handleBooking} type='button' className='booknow' variant="outline-success">Book now</Button>

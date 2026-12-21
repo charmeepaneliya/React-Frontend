@@ -1,37 +1,26 @@
-import { onAuthStateChanged, signOut } from "firebase/auth";
-
 import { AirplaneFill } from "react-bootstrap-icons";
 import { Container, Nav, Navbar } from "react-bootstrap";
 
 import { NavLink, useNavigate } from "react-router-dom";
-import { firebaseAuth } from "../config/firebase";
-import { useEffect, useState } from "react";
+
+import { AuthContext } from "../../context/AuthContext";
+
 import "../../style/navbar.css";
+import { useContext } from "react";
 
 function NavbarComponent() {
   const navigate = useNavigate();
-  const [user, setUser] = useState(null);
 
-  useEffect(() => {
-    const unsubscribe = onAuthStateChanged(firebaseAuth, (currentUser) => {
-      setUser(currentUser);
-    });
+  const { user, logout, loading } = useContext(AuthContext);
 
-    return () => unsubscribe();
-  }, []);
   const handleLogOut = async () => {
-    try {
-      await signOut(firebaseAuth);
+    const success = await logout();
 
-      console.log("logout successfully");
-
+    if (success) {
       navigate("/auth");
-    } catch (error) {
-      console.log("Logout Error:", error.message);
     }
   };
   return (
-    
     <Navbar expand="lg" className="navbar sticky-top">
       <Container>
         <Navbar.Brand as={NavLink} to="/" className="navbar-brand">
@@ -52,17 +41,20 @@ function NavbarComponent() {
             <Nav.Link as={NavLink} to="/trips" className="nav-link">
               Explore Trips
             </Nav.Link>
-
-            {user ? (
-              <Nav.Link onClick={handleLogOut} className="nav-link logout-link">
-                Logout
-              </Nav.Link>
-            ) : (
-              <Nav.Link as={NavLink} to="/auth" className="login-btn">
-                Login
-                <AirplaneFill className="ms-2 login-plane" />
-              </Nav.Link>
-            )}
+            {!loading &&
+              (user ? (
+                <Nav.Link
+                  onClick={handleLogOut}
+                  className="nav-link logout-link"
+                >
+                  Logout
+                </Nav.Link>
+              ) : (
+                <Nav.Link as={NavLink} to="/auth" className="login-btn">
+                  Login
+                  <AirplaneFill className="ms-2 login-plane" />
+                </Nav.Link>
+              ))}
           </Nav>
         </Navbar.Collapse>
       </Container>

@@ -15,7 +15,7 @@ import {
   signInWithPopup,
 } from "firebase/auth";
 
-import { firebaseAuth, googleAuthProvider } from "../config/firebase";
+import { firebaseAuth, googleAuthProvider } from "../../config/firebase";
 import { useNavigate } from "react-router-dom";
 
 const Login = () => {
