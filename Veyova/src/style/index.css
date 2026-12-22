@@ -66,6 +66,7 @@ body {
 /* Cards */
 .card {
   background-color: var(--deep-ocean);
+  /* background-color: #fdfbf9 !important; */
   border: none;
   border-radius: 18px;
   box-shadow: 0 5px 20px rgba(22, 44, 53, 0.1);
