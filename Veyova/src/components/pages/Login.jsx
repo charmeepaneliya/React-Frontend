@@ -58,35 +58,33 @@ const Login = () => {
           auth.password,
         );
 
+        await updateProfile(userCredential.user, {
+          displayName: name,
+        });
+
         console.log(" sign up result", result);
 
         setUser(result.user.email);
-
-        
       }
 
       navigate("/trips");
     } catch (error) {
-      console.log("Authentication error",error.message);
+      console.log("Authentication error", error.message);
     }
-    
-
-    
   };
 
   const handleGoogleLogin = async () => {
     try {
       const result = await signInWithPopup(firebaseAuth, googleAuthProvider);
 
-    console.log(" login result", result);
+      console.log(" login result", result);
 
-    setUser(result.user.email);
+      setUser(result.user.email);
 
-    navigate("/trips");
+      navigate("/trips");
     } catch (error) {
-      console.log("Google login error",error.message);
+      console.log("Google login error", error.message);
     }
-    
   };
   return (
     <>

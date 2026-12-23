@@ -15,6 +15,7 @@ const AuthProvider = ({ children }) => {
 
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(firebaseAuth, (currentUser) => {
+        console.log("AuthContext Firebase User:", currentUser);
       setUser(currentUser);
       setLoading(false);
     });

@@ -1,4 +1,4 @@
-import React, { useContext, useState } from "react";
+import React, { useContext, useEffect, useState } from "react";
 import {
   Col,
   Container,
@@ -12,34 +12,63 @@ import {
 } from "react-bootstrap";
 import { useParams, useNavigate } from "react-router-dom";
 import { trips } from "../../data/trip";
-import { BookingContext } from "../../context/BookingContext";
+
+import { AuthContext } from "../../context/AuthContext";
 import "../../style/booking.css";
+import Loading from "../ui/Loading";
+import { collection, addDoc, serverTimestamp } from "firebase/firestore";
+import { db } from "../../config/firebase";
 
 const Booking = () => {
   const navigate = useNavigate();
 
   const { id } = useParams();
 
-  const { saveBooking } = useContext(BookingContext);
+  const { user: authUser, loading } = useContext(AuthContext);
 
   const trip = trips.find((t) => t.id === Number(id));
-
-  // const [adults, setAdults] = useState(1);
-  // const [children, setChildren] = useState(0);
-  // const [travelDate, setTravelDate] = useState("");
-
-  // const [name, setName] = useState("");
-  // const [email, setEmail] = useState("");
-  // const [phone, setPhone] = useState("");
 
   const [user, setUser] = useState({
     adults: 1,
     children: 0,
-    name: "",
-    email: "",
+    name: authUser?.displayName || "",
+    email: authUser?.email || "",
     phone: "",
     request: "",
+    travelDate: "",
+    totalPersons: 1,
+    subtotal: trip?.price || 0,
+    tax: (trip?.price || 0) * 0.05,
+    totalAmount: (trip?.price || 0) * 1.05,
   });
+
+  useEffect(() => {
+    if (!trip || loading) return;
+
+    setUser((prev) => {
+      const totalPersons = Number(prev.adults) + Number(prev.children);
+
+      const subtotal = trip.price * totalPersons;
+      const tax = subtotal * 0.05;
+      const totalAmount = subtotal + tax;
+
+      return {
+        ...prev,
+        name: authUser?.displayName || "",
+        email: authUser?.email || "",
+        totalPersons,
+        subtotal,
+        tax,
+        totalAmount,
+      };
+    });
+  }, [user.adults, user.children, authUser, loading, trip?.price]);
+
+  console.log("Booking Auth User:", authUser);
+
+  if (loading) {
+    return <Loading />;
+  }
 
   if (!trip) {
     return <h2 className="text-center mt-5">Trip Not Found</h2>;
@@ -55,32 +84,51 @@ const Booking = () => {
   };
   const totalPersons = Number(user.adults) + Number(user.children);
 
-  const subtotal = trip.price * totalPersons;
-  const tax = subtotal * 0.05;
-  const totalAmount = subtotal + tax;
+  // const subtotal = trip.price * totalPersons;
+  // const tax = subtotal * 0.05;
+  // const totalAmount = subtotal + tax;
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    
-    const bookingDetails = {
-      tripId: trip.id,
-      tripName: trip.name,
-      destination: trip.destination,
-      image: trip.image,
-      price: trip.price,
-      ...user,
-      adults: Number(user.adults),
-      children: Number(user.children),
-      totalPersons,
-      subtotal,
-      totalAmount,
-    };
 
-    console.log("Bookind details:", bookingDetails);
+    try {
+      const bookingDetails = {
+        userId: authUser.uid,
+        userName: user.name,
+        email: user.email,
+        phone: user.phone,
 
-    saveBooking(bookingDetails);
+        tripId: trip.id,
+        tripName: trip.name,
+        destination: trip.destination,
+        image: trip.image,
+        price: trip.price,
 
-    navigate(`/payment/${trip.id}`);
+        adults: Number(user.adults),
+        children: Number(user.children),
+        totalPersons: user.totalPersons,
+
+        travelDate: user.travelDate,
+        subtotal: user.subtotal,
+        tax: user.tax,
+        totalAmount: user.totalAmount,
+        request: user.request,
+
+        status: "Pending",
+        createdAt: serverTimestamp(),
+      };
+
+      const docRef = await addDoc(collection(db, "bookings"), bookingDetails);
+
+      console.log("Booking Saved Successfully!");
+      console.log("Booking ID:", docRef.id);
+      console.log("Booking Details:", bookingDetails);
+
+      navigate(`/payment/${trip.id}`);
+    } catch (error) {
+      console.log("Booking Error:", error.message);
+      alert("Booking failed. Please try again.");
+    }
   };
 
   return (
@@ -405,7 +453,10 @@ const Booking = () => {
                           className="counter-btn"
                           disabled={user.adults <= 1}
                           onClick={() =>
-                            setUser({ ...user, adults: user.adults - 1 })
+                            setUser((prev) => ({
+                              ...prev,
+                              adults: prev.adults - 1,
+                            }))
                           }
                         >
                           −
@@ -416,7 +467,10 @@ const Booking = () => {
                         <Button
                           className="counter-btn plus-btn"
                           onClick={() =>
-                            setUser({ ...user, adults: user.adults + 1 })
+                            setUser((prev) => ({
+                              ...prev,
+                              adults: prev.adults + 1,
+                            }))
                           }
                         >
                           +
@@ -445,7 +499,10 @@ const Booking = () => {
                           className="counter-btn"
                           disabled={user.children <= 0}
                           onClick={() =>
-                            setUser({ ...user, children: user.children - 1 })
+                            setUser((prev) => ({
+                              ...prev,
+                              children: prev.children - 1,
+                            }))
                           }
                         >
                           −
@@ -456,7 +513,10 @@ const Booking = () => {
                         <Button
                           className="counter-btn plus-btn"
                           onClick={() =>
-                            setUser({ ...user, children: user.children + 1 })
+                            setUser((prev) => ({
+                              ...prev,
+                              children: prev.children + 1,
+                            }))
                           }
                         >
                           +
@@ -627,7 +687,7 @@ const Booking = () => {
                       </span>
 
                       <strong style={{ color: "var(--deep-ocean)" }}>
-                        ₹{tax}
+                        ₹{user.tax}
                       </strong>
                     </div>
 
@@ -639,12 +699,13 @@ const Booking = () => {
                         Total Amount
                       </h4>
 
-                      <h3>₹{totalAmount}</h3>
+                      <h3>₹{user.totalAmount}</h3>
                     </div>
 
                     {/* PAYMENT BUTTON */}
                     <Button
                       className="payment-btn w-100"
+                      type="submit"
                       disabled={!user.travelDate}
                     >
                       Continue to Payment
