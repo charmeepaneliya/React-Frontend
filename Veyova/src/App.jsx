@@ -6,6 +6,7 @@ import Inquiry from './components/pages/Inquiry.jsx';
 import { Spinner } from 'react-bootstrap';
 import ErrorPage from './components/ui/ErrorPage.jsx';
 import Loading from './components/ui/Loading.jsx';
+import MyBookings from './components/pages/MyBookings.jsx';
 
 const CarouselComponent = lazy(()=>import("./components/pages/Home.jsx"));
 const Trips = lazy(()=>import("./components/pages/Trips.jsx"));
@@ -45,6 +46,11 @@ const App = () => {
           path:"Inquiry/:id",
           element:<Inquiry/>
         },
+        {
+          path:"myBookings",
+        element:<MyBookings/>
+        }
+        
         
       ]
     }
