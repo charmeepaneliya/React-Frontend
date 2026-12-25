@@ -1,60 +1,44 @@
-
-/* =================================
-   VEYOVA - LUXURY TRAVEL NAVBAR
-   London Midnight Theme
-================================= */
-
 .navbar {
-  background: linear-gradient(
-    110deg,
-    #162c35,
-    #1d3943,
-    #162c35
-  );
-
+  position: sticky;
+  top: 0;
+  z-index: 1030;
   min-height: 82px;
   padding: 12px 0;
-
-  border-bottom: 1px solid rgba(229, 166, 106, 0.3);
-
-  box-shadow: 0 5px 25px rgba(22, 44, 53, 0.18);
-
-  z-index: 1030;
+  border-bottom: 1px solid rgba(229, 166, 106, 0.25);
+  background: rgba(22, 44, 53, 0.97);
+  box-shadow: 0 8px 26px rgba(13, 30, 36, 0.18);
+  backdrop-filter: blur(14px);
 }
 
-/* Brand */
+.navbar .container {
+  max-width: 1240px;
+}
 
 .navbar .navbar-brand {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: 11px;
-
+  gap: 12px;
   color: var(--warm-ivory) !important;
-
-  font-size: 28px;
+  font-size: 25px;
   font-weight: 800;
-  letter-spacing: 4px;
-
-  transition: 0.3s ease;
+  letter-spacing: 0.16em;
+  transition: color 180ms ease;
 }
 
 .brand-icon {
-  display: flex;
+  display: inline-flex;
+  width: 40px;
+  height: 40px;
   align-items: center;
   justify-content: center;
-
-  width: 39px;
-  height: 39px;
-
-  color: var(--deep-ocean);
+  border-radius: 14px 14px 14px 5px;
   background: var(--sunset-amber);
-
-  border-radius: 50% 50% 50% 10%;
-
-  font-size: 18px;
-
-  transform: rotate(-15deg);
-  transition: 0.3s ease;
+  color: var(--deep-ocean);
+  font-size: 17px;
+  transform: rotate(-8deg);
+  transition:
+    transform 180ms ease,
+    background-color 180ms ease;
 }
 
 .navbar .navbar-brand:hover {
@@ -62,167 +46,148 @@
 }
 
 .navbar .navbar-brand:hover .brand-icon {
-  transform: rotate(15deg) translateY(-3px);
+  transform: rotate(0) translateY(-2px);
   background: var(--warm-ivory);
 }
 
-/* Navigation */
-
 .navbar .navbar-nav {
-  gap: 12px;
+  align-items: center;
+  gap: 8px;
 }
 
 .navbar .nav-link {
-  color: var(--warm-ivory) !important;
-
-  font-size: 15px;
-  font-weight: 600;
-
-  padding: 12px 19px !important;
-
   position: relative;
-  transition: all 0.3s ease;
+  padding: 11px 16px !important;
+  color: rgba(246, 235, 220, 0.82) !important;
+  font-size: 14px;
+  font-weight: 650;
+  transition:
+    color 180ms ease,
+    background-color 180ms ease;
 }
-
-/* Underline Animation */
 
 .navbar .nav-link::after {
-  content: "";
-
   position: absolute;
-  left: 50%;
+  right: 16px;
   bottom: 5px;
-
-  width: 0;
+  left: 16px;
   height: 2px;
-
+  border-radius: 2px;
   background: var(--sunset-amber);
-  border-radius: 10px;
-
-  transform: translateX(-50%);
-  transition: width 0.3s ease;
+  content: "";
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 180ms ease;
 }
 
-.navbar .nav-link:hover {
+.navbar .nav-link:hover,
+.navbar .nav-link.active {
   color: var(--sunset-amber) !important;
 }
 
 .navbar .nav-link:hover::after,
 .navbar .nav-link.active::after {
-  width: 55%;
+  transform: scaleX(1);
 }
-
-/* Active Link */
-
-.navbar .nav-link.active {
-  color: var(--sunset-amber) !important;
-}
-
-/* Login Button */
 
 .navbar .login-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-
-  margin-left: 10px;
-  padding: 11px 25px !important;
-
-  color: var(--deep-ocean) !important;
+  margin-left: 8px;
+  padding: 11px 21px !important;
+  border: 1px solid var(--sunset-amber);
+  border-radius: 999px;
   background: var(--sunset-amber);
-
-  border-radius: 30px;
-
+  color: var(--deep-ocean) !important;
   font-size: 14px;
-  font-weight: 700;
-
-  transition: all 0.3s ease;
+  font-weight: 750;
+  transition:
+    transform 180ms ease,
+    background-color 180ms ease,
+    box-shadow 180ms ease;
 }
 
-.navbar .login-btn:hover {
+.navbar .nav-link.login-btn,
+.navbar .nav-link.login-btn:visited,
+.navbar .nav-link.login-btn.active {
+  border-color: var(--sunset-amber);
+  background: var(--sunset-amber);
+  color: var(--deep-ocean) !important;
+}
+
+.navbar .nav-link.login-btn:hover,
+.navbar .nav-link.login-btn:focus-visible,
+.navbar .nav-link.login-btn.active:hover,
+.navbar .nav-link.login-btn.active:focus-visible {
+  transform: translateY(-2px);
+  border-color: var(--warm-ivory);
   background: var(--warm-ivory);
   color: var(--deep-ocean) !important;
-  transform: translateY(-3px);
-
-  box-shadow: 0 6px 18px rgba(229, 166, 106, 0.2);
+  box-shadow: 0 8px 18px rgba(229, 166, 106, 0.18);
 }
 
-.navbar .login-btn::after {
-  display: none;
-}
-
-.login-plane {
-  transition: transform 0.3s ease;
-}
-
-.login-btn:hover .login-plane {
-  transform: translate(4px, -3px) rotate(-15deg);
-}
-
-/* Login Active State Fix */
-
-.navbar .nav-link.login-btn.active {
+.navbar .nav-link.login-btn:active,
+.navbar .nav-link.login-btn.active:active {
+  transform: translateY(0);
+  border-color: var(--coral);
+  background: var(--coral);
   color: var(--deep-ocean) !important;
-  background: var(--sunset-amber) !important;
 }
 
-.navbar .nav-link.login-btn.active:hover {
-  color: var(--deep-ocean) !important;
-  background: var(--warm-ivory) !important;
-}
-
+.navbar .login-btn::after,
 .navbar .nav-link.login-btn.active::after {
   display: none;
 }
 
-/* Logout */
+.navbar .logout-link {
+  cursor: pointer;
+}
 
 .navbar .logout-link:hover {
   color: var(--coral) !important;
 }
 
-/* Toggle */
+.login-plane {
+  transition: transform 180ms ease;
+}
+
+.login-btn:hover .login-plane {
+  transform: translate(3px, -2px) rotate(-12deg);
+}
 
 .navbar .navbar-toggler {
-  border: 1px solid var(--sunset-amber);
-  border-radius: 10px;
-  padding: 7px 10px;
+  border: 1px solid rgba(229, 166, 106, 0.7);
+  border-radius: 12px;
   box-shadow: none !important;
 }
 
 .navbar .navbar-toggler-icon {
-  filter: brightness(0) saturate(100%)
-    invert(85%) sepia(18%) saturate(450%)
+  filter: brightness(0) saturate(100%) invert(85%) sepia(18%) saturate(450%)
     hue-rotate(335deg) brightness(102%);
 }
 
-/* Responsive */
-
 @media (max-width: 991px) {
-
   .navbar {
     min-height: 72px;
   }
 
   .navbar .navbar-collapse {
-    margin-top: 15px;
-    padding: 15px;
-
-    background: #203b45;
-
+    margin-top: 12px;
+    padding: 14px;
     border: 1px solid rgba(229, 166, 106, 0.2);
-    border-radius: 16px;
-
-    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.2);
+    border-radius: 18px;
+    background: #203b45;
+    box-shadow: 0 16px 30px rgba(0, 0, 0, 0.2);
   }
 
   .navbar .navbar-nav {
-    align-items: stretch !important;
-    gap: 5px;
+    align-items: stretch;
+    gap: 3px;
   }
 
   .navbar .nav-link {
-    padding: 12px 15px !important;
+    padding: 12px 14px !important;
     border-radius: 10px;
   }
 
@@ -235,21 +200,19 @@
   }
 
   .navbar .login-btn {
-    margin: 8px 0 0;
     width: fit-content;
+    margin: 8px 0 0;
   }
 }
 
 @media (max-width: 576px) {
-
   .navbar .navbar-brand {
-    font-size: 23px;
-    letter-spacing: 3px;
+    font-size: 22px;
+    letter-spacing: 0.13em;
   }
 
   .brand-icon {
-    width: 34px;
-    height: 34px;
+    width: 36px;
+    height: 36px;
   }
-
 }

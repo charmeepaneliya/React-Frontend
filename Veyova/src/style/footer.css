@@ -1,0 +1,164 @@
+.site-footer {
+  /* margin-top: 10px; */
+  padding: 62px 0 22px;
+  background:
+    radial-gradient(ellipse at 82% 10%, rgba(139, 169, 154, 0.13), transparent 34%),
+    var(--deep-ocean);
+  color: var(--warm-ivory);
+}
+
+.site-footer-inner {
+  max-width: 1240px;
+}
+
+.footer-main {
+  display: grid;
+  grid-template-columns: minmax(240px, 1.4fr) minmax(150px, 0.7fr) minmax(240px, 1fr);
+  gap: 48px;
+  padding-bottom: 42px;
+}
+
+.footer-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  color: var(--warm-ivory);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 23px;
+  font-weight: 800;
+  letter-spacing: 0.15em;
+  text-decoration: none;
+}
+
+.footer-brand:hover {
+  color: var(--sunset-amber);
+}
+
+.footer-brand-icon {
+  display: inline-flex;
+  width: 36px;
+  height: 36px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px 12px 12px 4px;
+  background: var(--sunset-amber);
+  color: var(--deep-ocean);
+  font-size: 15px;
+  transform: rotate(-8deg);
+}
+
+.footer-brand-block p,
+.footer-note p {
+  max-width: 370px;
+  margin: 18px 0 0;
+  color: rgba(246, 235, 220, 0.68);
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.footer-links {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.footer-links h2 {
+  margin: 3px 0 7px;
+  color: var(--sunset-amber);
+  font-family: "DM Sans", "Segoe UI", Arial, sans-serif;
+  font-size: 12px;
+  font-weight: 750;
+  letter-spacing: 0.17em;
+  text-transform: uppercase;
+}
+
+.footer-links a {
+  color: rgba(246, 235, 220, 0.75);
+  font-size: 14px;
+  text-decoration: none;
+  transition:
+    color 160ms ease,
+    transform 160ms ease;
+}
+
+.footer-links a:hover {
+  color: var(--sunset-amber);
+  transform: translateX(3px);
+}
+
+.footer-eyebrow {
+  color: var(--sage);
+  font-size: 11px;
+  font-weight: 750;
+  letter-spacing: 0.18em;
+}
+
+.footer-note p {
+  margin-top: 11px;
+  color: var(--warm-ivory);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 20px;
+  line-height: 1.45;
+}
+
+.footer-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 17px;
+  color: var(--sunset-amber);
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  transition:
+    gap 160ms ease,
+    color 160ms ease;
+}
+
+.footer-cta:hover {
+  gap: 13px;
+  color: var(--warm-ivory);
+}
+
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  gap: 18px;
+  padding-top: 19px;
+  border-top: 1px solid rgba(246, 235, 220, 0.14);
+  color: rgba(246, 235, 220, 0.54);
+  font-size: 12px;
+}
+
+@media (max-width: 768px) {
+  .site-footer {
+    margin-top: 20px;
+    padding-top: 46px;
+  }
+
+  .footer-main {
+    grid-template-columns: 1fr 1fr;
+    gap: 34px 26px;
+  }
+
+  .footer-brand-block {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 480px) {
+  .footer-main {
+    grid-template-columns: 1fr;
+    gap: 27px;
+  }
+
+  .footer-brand-block {
+    grid-column: auto;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    gap: 7px;
+  }
+}

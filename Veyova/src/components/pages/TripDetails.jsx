@@ -1,4 +1,4 @@
-import { useContext } from 'react';
+import { useContext, useState } from 'react';
 import { AuthContext } from '../../context/AuthContext.jsx';
 import { useNavigate, useParams } from 'react-router-dom'
 import {trips} from "../../data/trip.js";
@@ -11,10 +11,15 @@ import "../../style/tripDetails.css";
 const TripDetails = () => {
     const {id} = useParams();
     const navigate = useNavigate();
+    const [shareMessage, setShareMessage] = useState("");
 
     const {user,loading} = useContext(AuthContext);
 
     const trip = trips.find((t)=>t.id === Number(id));
+
+    if (!trip) {
+      return <h2 className="text-center mt-5">Trip Not Found</h2>;
+    }
 
     
 
@@ -37,87 +42,129 @@ const TripDetails = () => {
       // console.log("user can send inquiry");
       navigate(`/inquiry/${id}`);
     }
+
+    const handleShareTrip = async () => {
+      try {
+        if (navigator.share) {
+          await navigator.share({
+              title: trip.name,
+              text: `Explore ${trip.destination} with Veyova.`,
+              url: window.location.href,
+          });
+          setShareMessage("Trip shared.");
+          return;
+        }
+
+        await navigator.clipboard.writeText(window.location.href);
+        setShareMessage("Trip link copied.");
+      } catch (error) {
+        if (error instanceof Error && error.name === "AbortError") return;
+        setShareMessage("Unable to share this trip. Please try again.");
+      }
+    };
+
   return (
     <>
-    <Container>
+    <Container className='trip-details-page'>
       
-      <Row className='mt-4'>
+      <Row className='mt-4 trip-hero-row'>
         <Col>
-          <Card>
-            <Image src={trip.image} alt='trip' style={{height:"535px", objectFit:"cover", objectPosition:"center"}} className='rounded-4'></Image>
+          <Card className="trip-hero-frame">
+              <Image src={trip.image} alt={`${trip.name} in ${trip.destination}`} className='rounded-4 trip-hero-image'></Image>
           </Card>
         </Col>
       </Row>
 
-      <Row>
-        <Col lg={8}>
-            <h1 className='mt-3'>{trip.name}</h1>
-            <h5 className=''>{trip.destination}</h5>
+      <Row className="g-4 trip-details-layout">
+        <Col lg={8} className="trip-details-content">
+              <div className="trip-details-heading">
+                <div>
+                  <p className="trip-eyebrow">A Veyova journey</p>
+                  <h1>{trip.name}</h1>
+                  <h5 className='trip-destination'>{trip.destination}</h5>
+                </div>
+                <div className="trip-heading-actions">
+                  <Button type="button" className="trip-share-button" onClick={handleShareTrip}>
+                    <i className="bi bi-share me-2" aria-hidden="true"></i>
+                    Share trip
+                  </Button>
+                  <Button href="#trip-itinerary" className="trip-itinerary-link">
+                    View itinerary
+                    <i className="bi bi-arrow-down ms-2" aria-hidden="true"></i>
+                  </Button>
+                </div>
+              </div>
+              <span className="trip-share-message" role="status" aria-live="polite">{shareMessage}</span>
 
-            <div className='d-flex gap-2'>
+              <div className='d-flex flex-wrap gap-2 trip-badges'>
               <Badge className='badge1'>{trip.duration}</Badge>
-              <Badge className='badge2' >{trip.rating}</Badge>
+              <Badge className='badge2' aria-label={`Rating ${trip.rating} out of 5`}>
+                <i className="bi bi-star-fill me-2" aria-hidden="true"></i>
+                {trip.rating}
+              </Badge>
               <Badge className='badge3' >{trip.difficulty}</Badge>
             </div>
 
-             <Card className="mt-3 p-3 shadow">
-              <h5 style={{color:"var(--sunset-amber)"}}>Overview</h5>
-              <h6>{trip.overview}</h6>
+               <Card className="trip-section-card trip-overview-card">
+                <h5 className="trip-section-title">Overview</h5>
+                <h6 className="trip-copy">{trip.overview}</h6>
             </Card>
 
-            <Card className="mt-3 p-3 shadow" >
-              <h5 style={{color:"var(--sunset-amber)"}}>Highlights</h5>
+              <Card className="trip-section-card">
+                <h5 className="trip-section-title">Highlights</h5>
 
-              <ListGroup variant="flush" className="mt-3" >
+                <ListGroup variant="flush" className="trip-list trip-highlights-list">
                 {trip.highlights.map((t) => {
-                  return <ListGroup.Item className="" style={{backgroundColor:"var(--deep-ocean)",color:"var(--warm-ivory)"}}>{t}</ListGroup.Item>;
+                    return <ListGroup.Item key={t} className="trip-list-item">{t}</ListGroup.Item>;
                 })}
               </ListGroup>
             </Card>
 
-              <Card className="mt-3 p-3 shadow">
-              <h5 style={{color:"var(--sunset-amber)"}}>Itinerary</h5>
+                <Card id="trip-itinerary" className="trip-section-card trip-itinerary-card">
+                <h5 className="trip-section-title">Your itinerary</h5>
+                <p className="trip-section-intro">A day-by-day look at your journey.</p>
 
-              <Accordion>
+                <Accordion className="trip-itinerary-accordion">
                 {trip.itinerary.map((t, index) => {
                   return (
-                    <Accordion.Item className='rounded-4 p-2' eventKey={index} key={index} style={{backgroundColor:"var(--deep-ocean)",color:"var(--sunset-amber)",borderColor:"var(--deep-ocean)"}}>
-                      <AccordionButton className='rounded-4 mt-1 mb-2' style={{backgroundColor:"var(--sage)",color:"var(--warm-ivory)"}}>
-                        Day-{index + 1} - {t.title}{" "}
+                      <Accordion.Item className='trip-itinerary-item' eventKey={index} key={index}>
+                        <AccordionButton className='trip-itinerary-button'>
+                          <span className="trip-day-label">Day {index + 1}</span>
+                          <span>{t.title}</span>
                       </AccordionButton>
-                      <Accordion.Body className='rounded-4' style={{backgroundColor:"var(--deep-ocean)",color:"var(--warm-ivory)"}}>{t.description}</Accordion.Body>
+                        <Accordion.Body className='trip-itinerary-body'>{t.description}</Accordion.Body>
                     </Accordion.Item>
                   );
                 })}
               </Accordion>
             </Card>
 
-             <Row>
+               <Row className="g-3 trip-inclusions-row">
               <Col lg={6}>
-                <Card className="mt-3 p-3 shadow">
-                  <h6 style={{color:"var(--sunset-amber)"}}>Inclusion</h6>
-                  <ListGroup variant="flush">
+                  <Card className="trip-section-card trip-inclusions-card">
+                    <h6 className="trip-section-title">Included</h6>
+                    <ListGroup variant="flush" className="trip-list">
                     {trip.inclusions.map((t) => {
-                      return <ListGroup.Item style={{backgroundColor:"var(--deep-ocean)",color:"var(--warm-ivory)"}}>✅ {t}</ListGroup.Item>;
+                        return <ListGroup.Item key={t} className="trip-list-item"><i className="bi bi-check-circle me-2" aria-hidden="true"></i>{t}</ListGroup.Item>;
                     })}
                   </ListGroup>
                 </Card>
               </Col>
               <Col lg={6}>
-                <Card className="mt-3 p-3 shadow">
-                  <h6 style={{color:"var(--sunset-amber)"}}>Exclusions</h6>
-                  <ListGroup variant="flush">
+                  <Card className="trip-section-card trip-inclusions-card">
+                    <h6 className="trip-section-title">Not included</h6>
+                    <ListGroup variant="flush" className="trip-list">
                     {trip.exclusions.map((t) => {
-                      return <ListGroup.Item style={{backgroundColor:"var(--deep-ocean)",color:"var(--warm-ivory)"}}> ❌ {t}</ListGroup.Item>;
+                        return <ListGroup.Item key={t} className="trip-list-item"><i className="bi bi-dash-circle me-2" aria-hidden="true"></i>{t}</ListGroup.Item>;
                     })}
                   </ListGroup>
                 </Card>
               </Col>
             </Row>
 
-            <Card className="mt-3 p-3 shadow">
-              <h5 style={{color:"var(--sunset-amber)"}}>Best time to visit</h5>
-              <h6>{trip.bestTimeToVisit}</h6>
+              <Card className="trip-section-card trip-best-time-card mt-5">
+                <h5 className="trip-section-title">Best time to visit</h5>
+                <h6 className="trip-copy">{trip.bestTimeToVisit}</h6>
             </Card>
 
               <Button
@@ -131,17 +178,18 @@ const TripDetails = () => {
 
         </Col>
 
-        <Col lg={4} className="mt-5">
-            <Card className="mt-2 p-3 shadow sticky-top" style={{ top: "80px" }} >
-              <p className='mt-3'style={{color:"var(--sunset-amber)"}}>Price per person</p>
-              <h3 className='' style={{color:"var(--warm-ivory)"}}>₹ {trip.price} </h3>
+        <Col lg={4} className="trip-booking-column">
+            <Card className="trip-booking-card">
+              <p className='trip-price-label'>Price per person</p>
+              <h3 className='trip-price'>₹ {trip.price.toLocaleString("en-IN")} </h3>
 
-              <h5 className="mb-4 mt-3"> <span className='pe-2 fs-5' style={{color:"var(--sunset-amber)"}}>Duration:</span>  {trip.duration}</h5>
+              <h5 className="trip-booking-duration"><span>Duration</span>{trip.duration}</h5>
 
-              <div className="d-grid gap-2">
+              <div className="d-grid gap-2 trip-booking-actions">
                 <Button onClick={handleBooking} type='button' className='booknow' variant="outline-success">Book now</Button>
                 <Button onClick={handleInquiry} type='button' className='inquirynow' variant="outline-secondary">Inquiry now </Button>
               </div>
+              <p className="trip-booking-note"><i className="bi bi-shield-check me-2" aria-hidden="true"></i>Plan with confidence. Our team is here to help.</p>
             </Card>
           </Col>
       </Row>

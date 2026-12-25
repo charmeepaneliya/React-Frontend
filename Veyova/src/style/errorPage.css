@@ -1,12 +1,19 @@
 
 .error-page {
-  background-color: var(--deep-ocean);
+  position: relative;
+  overflow: hidden;
+  padding: 36px 0;
+  background:
+    radial-gradient(circle at 15% 15%, rgba(139, 169, 154, 0.18), transparent 28%),
+    radial-gradient(circle at 88% 82%, rgba(229, 166, 106, 0.12), transparent 30%),
+    var(--deep-ocean);
 }
 
 .error-card {
-  background-color: #203b45;
+  border: 1px solid rgba(229, 166, 106, 0.2) !important;
+  background: linear-gradient(145deg, #203b45, #192f38);
   color: var(--warm-ivory);
-  box-shadow: 0 15px 45px rgba(0, 0, 0, 0.25);
+  box-shadow: 0 25px 70px rgba(0, 0, 0, 0.28);
 }
 
 .error-icon {
@@ -17,6 +24,7 @@
   font-size: clamp(100px, 18vw, 160px);
   color: var(--sunset-amber);
   line-height: 1;
+  letter-spacing: -0.07em;
 }
 
 .error-title {
@@ -25,19 +33,27 @@
 }
 
 .error-description {
-  color: var(--sage);
+  max-width: 430px;
+  margin-right: auto;
+  margin-left: auto;
+  color: rgba(246, 235, 220, 0.72);
   font-size: 16px;
   line-height: 1.8;
 }
 
 .error-home-btn {
+  padding-right: 22px;
+  padding-left: 22px;
   background-color: var(--sunset-amber) !important;
   color: var(--deep-ocean) !important;
   border: none !important;
-  transition: 0.3s;
+  transition:
+    transform 180ms ease,
+    background-color 180ms ease;
 }
 
 .error-home-btn:hover {
+  transform: translateY(-2px);
   background-color: var(--coral) !important;
   color: var(--warm-ivory) !important;
 }

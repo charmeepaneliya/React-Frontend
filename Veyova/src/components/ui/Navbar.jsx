@@ -43,12 +43,21 @@ function NavbarComponent() {
             </Nav.Link>
             {!loading &&
               (user ? (
-                <Nav.Link
-                  onClick={handleLogOut}
-                  className="nav-link logout-link"
-                >
-                  Logout
-                </Nav.Link>
+                <>
+                  <Nav.Link
+                    as={NavLink}
+                    to="/myBookings"
+                    className="nav-link"
+                  >
+                    My Bookings
+                  </Nav.Link>
+                  <Nav.Link
+                    onClick={handleLogOut}
+                    className="nav-link logout-link"
+                  >
+                    Logout
+                  </Nav.Link>
+                </>
               ) : (
                 <Nav.Link as={NavLink} to="/auth" className="login-btn">
                   Login

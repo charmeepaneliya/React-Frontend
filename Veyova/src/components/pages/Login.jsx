@@ -1,4 +1,3 @@
-import React from "react";
 import {
   Col,
   Container,
@@ -17,6 +16,7 @@ import {
 
 import { firebaseAuth, googleAuthProvider } from "../../config/firebase";
 import { useNavigate } from "react-router-dom";
+import "../../style/login.css";
 
 const Login = () => {
   const navigate = useNavigate();
@@ -88,14 +88,15 @@ const Login = () => {
   };
   return (
     <>
-      <Container className="d-flex justify-content-center align-items-center min-vh-100">
+      <Container className="login-page d-flex justify-content-center align-items-center">
         <Row>
           <Col>
             <Card
-              className="shadow p-4 w-100 rounded-5"
+              className="login-card shadow p-4 w-100 rounded-5"
               style={{ maxWidth: "420px" }}
             >
               <Card.Body>
+                <span className="login-eyebrow">Your next chapter starts here</span>
                 <h2
                   className="text-center mb-4"
                   style={{ color: "var(--sunset-amber)" }}
@@ -154,7 +155,7 @@ const Login = () => {
                     onClick={handleGoogleLogin}
                     type="button"
                     variant="outline-dark"
-                    className="w-100 mb-3"
+                    className="google-login-btn w-100 mb-3"
                     style={{
                       borderColor: "var(--warm-ivory)",
                       color: "var(--warm-ivory)",

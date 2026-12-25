@@ -1,9 +1,8 @@
 
-import React from "react";
 import { Container, Row, Col, Button, Card } from "react-bootstrap";
 import { useNavigate } from "react-router-dom";
 import { Compass, House } from "react-bootstrap-icons";
-import "../../style/ErrorPage.css";
+import "../../style/errorPage.css";
 
 const ErrorPage = () => {
   const navigate = useNavigate();

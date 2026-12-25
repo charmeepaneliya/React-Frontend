@@ -15,6 +15,7 @@ function CarouselComponent() {
             muted
             loop
             src="https://www.pexels.com/download/video/39842571/"
+            poster="https://images.pexels.com/photos/7743321/pexels-photo-7743321.jpeg"
             // src="https://www.pexels.com/download/video/5735794/"
             style={{ objectFit: "cover", height: "100%", width: "100%" }}
           ></video>
@@ -38,7 +39,7 @@ function CarouselComponent() {
 
       {/* Slide2 */}
 
-      <Carousel.Item interval={500}>
+      <Carousel.Item interval={4000}>
         <div className="carousel-wrapper">
           <Image
             src="https://images.pexels.com/photos/7743321/pexels-photo-7743321.jpeg"

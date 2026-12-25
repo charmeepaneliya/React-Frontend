@@ -1,6 +1,6 @@
 
 .travel-loader {
-  min-height: 100vh;
+  min-height: 100svh;
   background:
     radial-gradient(circle at 50% 40%, #284650 0%, transparent 45%),
     var(--deep-ocean);
@@ -19,6 +19,7 @@
   position: relative;
   z-index: 2;
   padding: 30px 15px;
+  animation: loader-enter 500ms ease both;
 }
 
 /* Globe Animation */
@@ -92,7 +93,7 @@
 .loader-brand {
   font-size: clamp(38px, 7vw, 55px);
   font-weight: 800;
-  letter-spacing: 12px;
+  letter-spacing: 0.2em;
   color: var(--warm-ivory);
 
   animation: brandGlow 2s ease-in-out infinite alternate;
@@ -209,6 +210,17 @@
 @keyframes progressMove {
   0% { transform: translateX(-110%); }
   100% { transform: translateX(260%); }
+}
+
+@keyframes loader-enter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 /* Mobile Responsive */

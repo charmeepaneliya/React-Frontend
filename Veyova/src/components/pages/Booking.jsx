@@ -1,4 +1,4 @@
-import React, { useContext, useEffect, useState } from "react";
+import { useContext, useEffect, useState } from "react";
 import {
   Col,
   Container,
@@ -6,7 +6,6 @@ import {
   Image,
   Card,
   Button,
-  Badge,
   Form,
   FloatingLabel,
 } from "react-bootstrap";
@@ -46,6 +45,10 @@ const Booking = () => {
   const navigate = useNavigate();
 
   useEffect(() => {
+    if (!trip) {
+      return;
+    }
+
     setBooking((prev) => {
       const totalPersons = Number(prev.adults) + Number(prev.children);
 
@@ -63,7 +66,7 @@ const Booking = () => {
         totalAmount,
       };
     });
-  }, [booking.adults, booking.children, user, trip?.price]);
+  }, [booking.adults, booking.children, user, trip]);
 
   console.log("Booking Auth User:", user);
 
@@ -75,11 +78,7 @@ const Booking = () => {
       };
     });
   };
-  // const totalPersons = Number(user.adults) + Number(user.children);
-
-  // const subtotal = trip.price * totalPersons;
-  // const tax = subtotal * 0.05;
-  // const totalAmount = subtotal + tax;
+ 
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -109,7 +108,18 @@ const Booking = () => {
       console.log("Booking ID:", docRef.id);
       console.log("Booking Details:", bookingDetails);
 
-      navigate(`/payment/${trip.id}`);
+      navigate(`/payment/${trip.id}`, {
+        state: {
+          bookingSummary: {
+            adults: Number(booking.adults),
+            children: Number(booking.children),
+            travelDate: booking.travelDate,
+            subtotal: booking.subtotal,
+            tax: booking.tax,
+            totalAmount: booking.totalAmount,
+          },
+        },
+      });
     } catch (error) {
       console.log("Booking Error:", error.message);
       alert("Booking failed. Please try again.");
@@ -165,7 +175,7 @@ const Booking = () => {
               <Col lg={8}>
                 {/* TRIP DETAILS CARD */}
                 <Card
-                  className="trip-booking-card"
+                  className="booking-trip-card"
                   style={{ backgroundColor: "#fdfbf9" }}
                 >
                   <div className="trip-image-wrapper">

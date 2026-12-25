@@ -1,0 +1,108 @@
+.login-page {
+  position: relative;
+  min-height: calc(100vh - 82px);
+  padding-top: 55px;
+  padding-bottom: 55px;
+  background:
+    radial-gradient(circle at 18% 20%, rgba(139, 169, 154, 0.28), transparent 25%),
+    radial-gradient(circle at 82% 78%, rgba(229, 166, 106, 0.2), transparent 28%);
+}
+
+.login-page > .row {
+  width: min(100%, 470px);
+  margin: 0;
+}
+
+.login-card {
+  overflow: hidden;
+  border: 1px solid rgba(22, 44, 53, 0.08);
+  border-radius: 26px !important;
+  background: var(--surface);
+  box-shadow: 0 24px 70px rgba(22, 44, 53, 0.16) !important;
+  color: var(--deep-ocean);
+}
+
+.login-card .card-body {
+  padding: clamp(26px, 5vw, 42px) !important;
+}
+
+.login-eyebrow {
+  display: block;
+  margin-bottom: 9px;
+  color: var(--coral);
+  font-family: "DM Sans", "Segoe UI", Arial, sans-serif;
+  font-size: 11px;
+  font-weight: 750;
+  letter-spacing: 0.18em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.login-card h2 {
+  margin-bottom: 25px !important;
+  color: var(--deep-ocean) !important;
+  font-size: 35px;
+}
+
+.login-card .form-floating > .form-control {
+  border: 1px solid rgba(22, 44, 53, 0.14);
+  border-radius: 13px;
+  background-color: #fffdf9;
+  color: var(--deep-ocean);
+  box-shadow: none;
+}
+
+.login-card .form-floating > .form-control:focus {
+  border-color: var(--sage);
+  box-shadow: 0 0 0 4px rgba(139, 169, 154, 0.18);
+}
+
+.login-card .form-floating > label {
+  color: rgba(22, 44, 53, 0.65);
+}
+
+.login-card .btn-primary {
+  min-height: 48px;
+  margin-top: 5px;
+}
+
+.login-card .btn-link {
+  display: block;
+  width: 100%;
+  margin: 1px 0 13px;
+  color: var(--deep-ocean);
+  font-size: 13px;
+  text-decoration-color: rgba(22, 44, 53, 0.35);
+}
+
+.login-card .btn-link:hover {
+  color: var(--coral);
+}
+
+.login-card .google-login-btn {
+  min-height: 47px;
+  border: 1px solid rgba(22, 44, 53, 0.18) !important;
+  border-radius: 999px;
+  background: var(--surface) !important;
+  color: var(--deep-ocean) !important;
+  font-weight: 650;
+}
+
+.login-card .google-login-btn:hover {
+  transform: translateY(-2px);
+  background: var(--surface-muted) !important;
+}
+
+.login-card h5 {
+  overflow-wrap: anywhere;
+  color: var(--sage);
+  font-family: "DM Sans", "Segoe UI", Arial, sans-serif;
+  font-size: 13px;
+}
+
+@media (max-width: 576px) {
+  .login-page {
+    min-height: calc(100vh - 72px);
+    padding: 34px 16px;
+  }
+}
