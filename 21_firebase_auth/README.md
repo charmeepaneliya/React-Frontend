@@ -1,16 +1,140 @@
-# React + Vite
+# 🔐 Firebase Authentication – React.js
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A simple and responsive authentication application built using **React.js and Firebase Authentication**. This project allows users to create an account, log in with email and password, and authenticate using their Google account.
 
-Currently, two official plugins are available:
+## 🌐 Live Demo
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+[View Live Project](https://fir-auth21-1c01b.web.app)
 
-## React Compiler
+## 🚀 Features
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **Email & Password Login** – Login using registered email and password.
+- **User Registration** – Create a new account using email and password.
+- **Google Authentication** – Sign in with a Google account using Firebase Popup Authentication.
+- **Login & Sign Up Toggle** – Switch between login and registration forms.
+- **Form Validation** – Required fields and email input validation.
+- **Responsive UI** – Clean authentication interface using React-Bootstrap.
 
-## Expanding the ESLint configuration
+## 🛠️ Tech Stack
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+| Technology | Purpose |
+|---|---|
+| React.js | Frontend library |
+| JavaScript (ES6+) | Application logic |
+| Firebase Authentication | User authentication |
+| React-Bootstrap | UI components |
+| Bootstrap 5 | Styling |
+| Vite | Development and build tool |
+
+## 📂 Project Structure
+
+```text
+21_firebase_auth/
+│
+├── public/
+│
+├── src/
+│   ├── components/
+│   │   └── Auth.jsx
+│   │
+│   ├── config/
+│   │   └── firebase.js
+│   │
+│   ├── App.jsx
+│   ├── main.jsx
+│   └── index.css
+│
+├── .env
+├── .gitignore
+├── index.html
+├── package.json
+└── README.md
+```
+
+## ⚙️ Installation & Setup
+
+**1. Clone the repository**
+
+```bash
+git clone https://github.com/charmeepaneliya/React-Frontend.git
+```
+
+**2. Navigate to the project folder**
+
+```bash
+cd React-Frontend/21_firebase_auth
+```
+
+**3. Install dependencies**
+
+```bash
+npm install
+```
+
+**4. Configure Firebase**
+
+- Create a project in [Firebase Console](https://console.firebase.google.com/).
+- Register your web application.
+- Enable Email/Password authentication.
+- Enable Google authentication.
+- Get your Firebase configuration details.
+
+**5. Create a `.env` file**
+
+Add your Firebase configuration:
+
+```env
+VITE_FIREBASE_API_KEY=your_api_key
+VITE_FIREBASE_AUTH_DOMAIN=your_auth_domain
+VITE_FIREBASE_PROJECT_ID=your_project_id
+VITE_FIREBASE_STORAGE_BUCKET=your_storage_bucket
+VITE_FIREBASE_MESSAGING_SENDER_ID=your_sender_id
+VITE_FIREBASE_APP_ID=your_app_id
+```
+
+**6. Start the development server**
+
+```bash
+npm run dev
+```
+
+Open the local URL displayed in your terminal.
+
+## 🔑 Authentication Methods
+
+### 1. Email & Password Authentication
+
+Firebase provides two methods:
+
+- `createUserWithEmailAndPassword()` – Creates a new user account.
+- `signInWithEmailAndPassword()` – Authenticates an existing user.
+
+### 2. Google Authentication
+
+The project uses:
+
+- `GoogleAuthProvider()` – Creates a Google authentication provider.
+- `signInWithPopup()` – Opens a Google sign-in popup.
+
+## 📚 Learning Outcomes
+
+Through this project, I learned:
+
+- How to integrate Firebase with React.js.
+- How to configure Firebase Authentication.
+- How to implement Email and Password Authentication.
+- How to implement Google Sign-In.
+- How to manage form inputs using React useState.
+- How to handle asynchronous authentication functions.
+- How to use React-Bootstrap components.
+
+## 👩‍💻 Developer
+
+**Charmee Paneliya**
+
+- GitHub: [charmeepaneliya](https://github.com/charmeepaneliya)
+- LinkedIn: [Charmee Paneliya](https://www.linkedin.com/in/charmee-paneliya-19552538a/)
+
+---
+
+⭐ If you find this project helpful, feel free to explore the repository!
